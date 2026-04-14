@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2-Link Robot Arm Control Simulation</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Plotly.js for graphs -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <!-- MediaPipe Hands for hand tracking -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>2-Link Robot Arm Control Simulation</h1>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <div class="joint-controls">
+                <h3>Joint 1 PID Parameters</h3>
+                <div class="slider-group">
+                    <label>Kp: <span id="kp1-val">10</span></label>
+                    <input type="range" id="kp1" min="0" max="100" value="10" step="0.1">
+                </div>
+                <div class="slider-group">
+                    <label>Ki: <span id="ki1-val">0</span></label>
+                    <input type="range" id="ki1" min="0" max="50" value="0" step="0.1">
+                </div>
+                <div class="slider-group">
+                    <label>Kd: <span id="kd1-val">2</span></label>
+                    <input type="range" id="kd1" min="0" max="20" value="2" step="0.1">
+                </div>
+                <div class="stability" id="stability1">Stability: <span class="stable">Stable</span></div>
+            </div>
+
+            <div class="joint-controls">
+                <h3>Joint 2 PID Parameters</h3>
+                <div class="slider-group">
+                    <label>Kp: <span id="kp2-val">10</span></label>
+                    <input type="range" id="kp2" min="0" max="100" value="10" step="0.1">
+                </div>
+                <div class="slider-group">
+                    <label>Ki: <span id="ki2-val">0</span></label>
+                    <input type="range" id="ki2" min="0" max="50" value="0" step="0.1">
+                </div>
+                <div class="slider-group">
+                    <label>Kd: <span id="kd2-val">2</span></label>
+                    <input type="range" id="kd2" min="0" max="20" value="2" step="0.1">
+                </div>
+                <div class="stability" id="stability2">Stability: <span class="stable">Stable</span></div>
+            </div>
+
+            <div class="target-controls">
+                <h3>Target Position</h3>
+                <div class="slider-group">
+                    <label>X Target: <span id="x-val">1.5</span> m</label>
+                    <input type="range" id="x-target" min="-2" max="2" value="1.5" step="0.1">
+                </div>
+                <div class="slider-group">
+                    <label>Y Target: <span id="y-val">1.5</span> m</label>
+                    <input type="range" id="y-target" min="-2" max="2" value="1.5" step="0.1">
+                </div>
+                <button id="reset-btn">Reset Simulation</button>
+            </div>
+
+            <div class="hand-tracking-controls">
+                <h3>Hand Gesture Control</h3>
+                <div class="camera-container">
+                    <video id="hand-video" width="200" height="150" autoplay playsinline muted></video>
+                    <canvas id="hand-canvas" width="200" height="150"></canvas>
+                    <div id="hand-status" class="hand-status">Camera Off</div>
+                </div>
+                <button id="hand-toggle-btn">Enable Hand Control</button>
+                <p class="hand-instructions">Raise your hand to control the target. Move hand left/right for X, up/down for Y.</p>
+            </div>
+        </div>
+
+        <!-- Visualization Section -->
+        <div class="visualization">
+            <div class="canvas-container">
+                <h3>Robot Arm Visualization</h3>
+                <canvas id="robot-canvas" width="500" height="400"></canvas>
+                <div class="legend">
+                    <span><span class="color-box blue"></span> Link 1</span>
+                    <span><span class="color-box red"></span> Link 2</span>
+                    <span><span class="color-box green"></span> Target</span>
+                </div>
+            </div>
+
+            <div class="analysis-panel">
+                <h3>Control Analysis - Joint 1</h3>
+                <div class="metrics">
+                    <div>Gain Margin: <span id="gm1">--</span> dB</div>
+                    <div>Phase Margin: <span id="pm1">--</span>°</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Graphs Section -->
+        <div class="graphs-section">
+            <div class="graph-row">
+                <div class="graph-container">
+                    <h3>Joint Angles vs Time</h3>
+                    <div id="angles-plot"></div>
+                </div>
+                <div class="graph-container">
+                    <h3>Error vs Time</h3>
+                    <div id="error-plot"></div>
+                </div>
+            </div>
+            <div class="graph-row">
+                <div class="graph-container">
+                    <h3>Bode Plot (Joint 1)</h3>
+                    <div id="bode-plot"></div>
+                </div>
+                <div class="graph-container">
+                    <h3>Step Response (Joint 1)</h3>
+                    <div id="step-plot"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+i want it to be a complete code for a 2-link robot arm control simulation with PID tuning, hand gesture control, and real-time visualization.
+
